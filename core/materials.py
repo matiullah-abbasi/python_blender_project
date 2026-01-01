@@ -34,7 +34,7 @@ class MaterialGenerator:
         materials_cache (dict): Cache of created materials for reuse
     """
     
-    def __init__(self, seed: int = None):
+    def __init__(self, seed: int | None = None):
         """
         Initialize the material generator.
         

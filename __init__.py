@@ -1,26 +1,4 @@
-"""
-Mystical Forest - Procedural 3D Scene Generation System
 
-A procedural scene generation system using Blender's Python API (bpy)
-that creates magical forest environments with animated elements.
-
-This package provides:
-- Procedural generators for trees, rocks, mushrooms, fireflies, etc.
-- Node-based material generation
-- Animation controllers for wind, camera, and effects
-- Scene management and configuration
-
-Usage:
-    Run main.py inside Blender to generate the scene.
-    
-Example:
-    # Inside Blender's Python console or script editor
-    import mystical_forest
-    mystical_forest.generate_scene(seed=42)
-
-Author: Mystical Forest Team
-Version: 1.0.0
-"""
 
 __version__ = "1.0.0"
 __author__ = "Mystical Forest Team"
@@ -47,7 +25,7 @@ if BPY_AVAILABLE:
     from .generators.ground import GroundGenerator
 
 
-def generate_scene(seed: int = None, **kwargs) -> 'SceneManager':
+def generate_scene(seed: int | None = None, **kwargs) -> 'SceneManager':
     """
     Quick function to generate a mystical forest scene.
     

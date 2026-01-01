@@ -130,7 +130,7 @@ class AnimationController:
     
     def animate_wind_sway(self, obj, strength: float = 0.2,
                          speed: float = 1.0,
-                         phase: float = None) -> None:
+                         phase: float | None = None) -> None:
         """
         Add wind sway animation to foliage objects.
         
@@ -168,7 +168,7 @@ class AnimationController:
     
     def animate_bobbing(self, obj, amplitude: float = 0.2,
                        speed: float = 1.5,
-                       phase: float = None) -> None:
+                       phase: float | None = None) -> None:
         """
         Add vertical bobbing animation.
         

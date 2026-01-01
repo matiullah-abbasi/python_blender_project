@@ -40,7 +40,7 @@ class BaseProceduralObject(ABC):
         created_objects (list): List of Blender objects created by this generator
     """
     
-    def __init__(self, name: str = "ProceduralObject", seed: int = None):
+    def __init__(self, name: str = "ProceduralObject", seed: int | None = None):
         """
         Initialize the procedural object generator.
         
@@ -133,8 +133,8 @@ class BaseProceduralObject(ABC):
         z = center[2] + self._random.uniform(height_range[0], height_range[1])
         return (x, y, z)
     
-    def set_transform(self, position: tuple = None, rotation: tuple = None, 
-                      scale: tuple = None) -> 'BaseProceduralObject':
+    def set_transform(self, position: tuple | None = None, rotation: tuple | None = None, 
+                      scale: tuple | None = None) -> 'BaseProceduralObject':
         """
         Set the transformation for generated objects.
         

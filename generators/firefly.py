@@ -9,8 +9,8 @@ import math
 import random
 
 try:
-    import bpy
-    from mathutils import Vector
+    import bpy  # type: ignore
+    from mathutils import Vector  # type: ignore
     BPY_AVAILABLE = True
 except ImportError:
     BPY_AVAILABLE = False
@@ -39,7 +39,7 @@ class FireflyGenerator(BaseProceduralObject):
         animation_frames (int): Number of animation frames
     """
     
-    def __init__(self, seed: int = None, glow_color: tuple = (1.0, 0.9, 0.3, 1.0)):
+    def __init__(self, seed: int | None = None, glow_color: tuple = (1.0, 0.9, 0.3, 1.0)):
         """
         Initialize firefly generator.
         
@@ -304,7 +304,7 @@ class FireflySwarm:
     Handles coordinated movement and behavior for groups of fireflies.
     """
     
-    def __init__(self, seed: int = None):
+    def __init__(self, seed: int | None = None):
         """
         Initialize firefly swarm manager.
         

@@ -134,7 +134,7 @@ class SceneManager:
         created_objects (list): All objects created in the scene
     """
     
-    def __init__(self, config: SceneConfig = None):
+    def __init__(self, config: SceneConfig | None = None):
         """
         Initialize scene manager.
         

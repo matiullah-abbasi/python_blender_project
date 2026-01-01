@@ -9,9 +9,9 @@ import math
 import random
 
 try:
-    import bpy
-    import bmesh
-    from mathutils import Vector, Matrix
+    import bpy  # type: ignore
+    import bmesh # type: ignore
+    from mathutils import Vector, Matrix  # type: ignore
     BPY_AVAILABLE = True
 except ImportError:
     BPY_AVAILABLE = False
@@ -39,7 +39,7 @@ class GrassGenerator(BaseProceduralObject):
         density (int): Number of blades per patch
     """
     
-    def __init__(self, seed: int = None):
+    def __init__(self, seed: int | None = None):
         """
         Initialize grass generator.
         
@@ -135,7 +135,7 @@ class GrassGenerator(BaseProceduralObject):
         return blades
     
     def generate(self, patch_radius: float = 0.5, 
-                 blade_count: int = None) -> 'bpy.types.Object':
+                 blade_count: int | None = None) -> 'bpy.types.Object':
         """
         Generate a grass patch.
         

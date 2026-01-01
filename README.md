@@ -1,6 +1,8 @@
+**execution** :  & "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" --python "d:\Blender project\python_blender_project\main.py"
+
 # Mystical Forest - Procedural 3D Scene Generation
 
-A procedural 3D scene generation system using Blender's Python API (bpy) that creates magical forest environments with animated elements.
+A procedural 3D scene generation system using Blender's Python API (bpy) that creates magical forest environments with animated elements. Fully integrated with VS Code for seamless development and debugging.
 
 ![Mystical Forest Preview](docs/preview.png)
 
@@ -23,19 +25,26 @@ A procedural 3D scene generation system using Blender's Python API (bpy) that cr
 
 ### Technical Features
 - Object-Oriented Design with abstract base classes
-- Configurable via JSON configuration files
 - Reproducible generation with seed-based randomization
 - Organized scene structure with Blender collections
 - Node-based procedural materials
+- **VS Code Integration**: Full IntelliSense, debugging, and task automation
 
 ## 📁 Project Structure
 
 ```
-mystical_forest/
+python_blender_project/
 ├── main.py                 # Main entry point script
 ├── README.md               # This file
-├── config/
-│   └── default_config.json # Default configuration
+├── blender_runner.py       # Helper script for running in Blender
+├── BLENDER_INTEGRATION.md  # VS Code integration guide
+├── .vscode/
+│   ├── settings.json       # VS Code Python & Blender settings
+│   ├── launch.json         # Debug configurations
+│   ├── tasks.json          # Build tasks for Blender
+│   └── extensions.json     # Recommended extensions
+├── config/                 # Configuration directory
+│   └── (config files here)
 ├── core/
 │   ├── __init__.py
 │   ├── base_object.py      # Abstract base class for generators
@@ -55,25 +64,33 @@ mystical_forest/
 ## 🚀 How to Run
 
 ### Prerequisites
-- Blender 3.0 or higher (tested on Blender 4.x)
+- **Blender 5.0+** (tested on 5.0.1)
+- **VS Code** (optional, for development)
 - No external dependencies required (uses only bpy and standard library)
 
 ### Running the Script
 
-#### Option 1: Blender Text Editor (Recommended)
+#### Option 1: VS Code Tasks (Fastest)
+1. Open the project in VS Code
+2. Press `Ctrl+Shift+B` to run the default task
+3. Choose one of:
+   - **Run in Blender (Full GUI)** - Opens Blender window
+   - **Run in Blender (Headless)** - Runs in background
+   - **Run main.py in Blender** - Quick execution
+
+#### Option 2: Blender Text Editor
 1. Open Blender
 2. Switch to the **Scripting** workspace (or open a Text Editor panel)
 3. Click **Open** and navigate to `main.py`
 4. Click **Run Script** (or press `Alt+P`)
 
-#### Option 2: Command Line
-```bash
-blender --python path/to/mystical_forest/main.py
-```
+#### Option 3: Command Line
+```powershell
+# GUI mode (opens Blender window)
+& "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" --python "path\to\main.py"
 
-#### Option 3: Background Rendering
-```bash
-blender --background --python path/to/mystical_forest/main.py
+# Headless mode (no GUI, faster)
+& "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" --background --python "path\to\main.py"
 ```
 
 ### Viewing the Result
@@ -227,11 +244,36 @@ def create_custom_material(self):
 - Lower `ground_subdivisions` for simpler terrain
 - Disable animations during development with `animation_enabled = False`
 
+## � VS Code Integration
+
+### Setup
+- VS Code is pre-configured with Blender Python settings
+- All necessary tasks and debug configurations are included
+- See `BLENDER_INTEGRATION.md` for detailed setup instructions
+
+### Key Features
+- **IntelliSense**: Full code completion for bpy API
+- **Debugging**: Set breakpoints and debug scripts with F5
+- **Tasks**: Quick task buttons for running in Blender
+- **Linting**: Pylint checks while you code
+
+### Recommended Extensions
+- `ms-python.python` - Python support
+- `ms-python.vscode-pylance` - Advanced IntelliSense
+- `blenderfranchise.blender-development` - Blender snippets
+- `eamodio.gitlens` - Git integration
+
 ## 🔧 Troubleshooting
 
-### "bpy module not available"
-- Script must be run inside Blender
-- Don't run with external Python interpreter
+### "bpy module not available" in VS Code
+- This is normal! `bpy` only exists inside Blender, not in VS Code's Python analysis
+- Suppressions are already added with `# type: ignore` comments
+- The script runs perfectly through Blender
+
+### Script doesn't run
+- Ensure you're running it through Blender, not external Python
+- Use VS Code tasks: `Ctrl+Shift+B` → "Run in Blender"
+- Or command line: `blender --python main.py`
 
 ### Scene takes too long to generate
 - Reduce object counts in configuration
@@ -239,7 +281,8 @@ def create_custom_material(self):
 - Disable grass patches (most performance-intensive)
 
 ### Materials appear black
-- Switch to Material Preview or Rendered view
+- Switch to Material Preview or Rendered view (press `Z`)
+- Ensure lighting is set up properly
 - Check that EEVEE or Cycles is selected as render engine
 
 ## 📝 License

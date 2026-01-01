@@ -1,24 +1,10 @@
-"""
-main.py - Main Entry Point for Mystical Forest Scene Generation
 
-This is the main script to run inside Blender to generate the procedural
-mystical forest scene. Run this script through Blender's Text Editor or
-via the command line with Blender's Python interpreter.
-
-Usage:
-    1. Open Blender
-    2. Go to Scripting workspace
-    3. Open this file in the Text Editor
-    4. Click "Run Script" or press Alt+P
-    
-    OR run from command line:
-    blender --python main.py
-
-Author: Mystical Forest Team
-"""
-
-import sys
+import sys          
 import os
+import warnings
+
+# Suppress warnings during Blender startup
+warnings.filterwarnings('ignore')
 
 # Add project root to path for imports
 project_root = os.path.dirname(os.path.abspath(__file__))
@@ -27,8 +13,12 @@ if project_root not in sys.path:
 
 # Check if running inside Blender
 try:
-    import bpy
+    import bpy  # type: ignore
     INSIDE_BLENDER = True
+    # Suppress Blender UI errors in headless mode
+    if '--background' in sys.argv:
+        import bpy.app  # type: ignore
+        bpy.app.debug = False
 except ImportError:
     INSIDE_BLENDER = False
     print("=" * 50)
@@ -76,8 +66,8 @@ def main():
     config.ground_size = 30.0
     
     # Object counts - adjust for performance/density
-    config.tree_count = 8           # Number of trees (5-15 recommended)
-    config.rock_count = 12          # Number of rocks (8-20 recommended)  
+    config.tree_count = 15         # Number of trees (5-15 recommended)
+    config.rock_count = 20         # Number of rocks (8-20 recommended)  
     config.mushroom_count = 18      # Number of mushrooms (10-25 recommended)
     config.firefly_count = 25       # Number of fireflies (15-40 recommended)
     config.grass_patch_count = 30   # Number of grass patches (20-50 recommended)
