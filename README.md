@@ -248,11 +248,8 @@ This project is created for educational purposes as part of an Advanced Python c
 
 ## 👥 Team
 
-- [Team Member 1] - Role
-- [Team Member 2] - Role  
-- [Team Member 3] - Role
-- [Team Member 4] - Role
-
+Matiullah Abbasi
+Farhan
 ## 🙏 Acknowledgments
 
 - Blender Foundation for the amazing bpy API
