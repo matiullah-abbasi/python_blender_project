@@ -4,7 +4,7 @@
 
 A procedural 3D scene generation system using Blender's Python API (bpy) that creates magical forest environments with animated elements. Fully integrated with VS Code for seamless development and debugging.
 
-![Mystical Forest Preview](docs/preview.png)
+![Mystical Forest Preview](mystrical_forest_scene.png)
 
 ## 🌲 Features
 
