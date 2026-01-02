@@ -263,31 +263,11 @@ def create_custom_material(self):
 - `blenderfranchise.blender-development` - Blender snippets
 - `eamodio.gitlens` - Git integration
 
-## 🔧 Troubleshooting
 
-### "bpy module not available" in VS Code
-- This is normal! `bpy` only exists inside Blender, not in VS Code's Python analysis
-- Suppressions are already added with `# type: ignore` comments
-- The script runs perfectly through Blender
+## 👥 Authors
 
-### Script doesn't run
-- Ensure you're running it through Blender, not external Python
-- Use VS Code tasks: `Ctrl+Shift+B` → "Run in Blender"
-- Or command line: `blender --python main.py`
-
-### Scene takes too long to generate
-- Reduce object counts in configuration
-- Use lower subdivision levels
-- Disable grass patches (most performance-intensive)
-
-### Materials appear black
-- Switch to Material Preview or Rendered view (press `Z`)
-- Ensure lighting is set up properly
-- Check that EEVEE or Cycles is selected as render engine
-
-## 📝 License
-
-This project is created for educational purposes as part of an Advanced Python course.
+- **Muhammad Farhan Shahid** (CMS ID: 494166)
+- **Matiullah Abbasi** (CMS ID: 451721)
 
 ## 👥 Team
 
